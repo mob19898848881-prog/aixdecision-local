@@ -114,9 +114,32 @@ bash convert_to_gguf.sh          # 产出 f16 与 Q4_K_M
 ### 2. 启动服务
 
 ```bat
-start_service.bat          :: 双层服务：llama-server(8081) + 决策 API(8090)
-stop_service.bat           :: 停止
-autostart.bat              :: 开机自启（幂等，已在跑时直接跳过）
+launcher.py             :: 直接启动（推荐，零窗口）
+autostart.bat           :: 开机自启（内部调用 launcher.py）
+start_service_stable.bat:: 运维包装：health / restart
+```
+
+**为什么用 `launcher.py` 而不是批处理里的 `start`：**
+
+用 `start "title" ...` 启动控制台程序时，Windows 会为它开一个 **Windows Terminal 标签页**。
+那个标签页是进程的宿主——**作者误点关闭标签页，等于直接杀掉服务**。
+
+`launcher.py` 改用两个创建标志，彻底消除这个问题：
+
+| 标志 | 作用 |
+|---|---|
+| `CREATE_NO_WINDOW` | 子进程不分配控制台 → llama-server 这种控制台程序也完全不显示窗口 |
+| `DETACHED_PROCESS` | 子进程不依附启动器 → 启动器退出后服务继续运行 |
+
+决策服务另外用 `pythonw.exe`（无窗口解释器）启动。实测：**可见窗口数与启动前完全一致**，
+服务进程在窗口枚举中不存在。
+
+```
+$ python tools/list_windows.py
+visible top-level windows: 6      # 与启动前相同，全部与本项目无关
+project processes:
+  pid 18728  window=no  pythonw.exe -m aixdecision.server ...
+  pid 19732  window=no  llama-server.exe -m ...
 ```
 
 ### 3. 验证
@@ -153,15 +176,16 @@ aixdecision/            决策服务（官方协议原样复用 + 自研 llamacp
   model.py              官方：Profile（温度、group_size、letter_ids）
   server.py             官方：HTTP 接口（新增 llamacpp 后端分支）
   llamacpp_backend.py   自研：llama.cpp 读出后端
+launcher.py             自研：无窗口启动器（CREATE_NO_WINDOW + DETACHED_PROCESS）
 verify_service.py       官方 examples 验证
 ab_verify.py            真我系统场景 A/B 验证（准确率 / 延迟 / ECE）
 mock_llama_server.py    无权重时的联调桩
 set_gguf_bool.py        GGUF KV 改写工具（备用，运行时注入更优）
-start_service.bat       启动
+autostart.bat           开机自启（调用 launcher.py）
+start_service_stable.bat 运维包装：health / restart
 stop_service.bat        停止
-autostart.bat           开机自启
 convert_to_gguf.sh      safetensors → GGUF → 量化
-tools/                  分段下载与区间修复（慢速网络下的通用解）
+tools/                  分段下载、区间修复、窗口枚举
 examples/               官方 4 个示例请求
 docs/report.html        完整落地报告
 ```
