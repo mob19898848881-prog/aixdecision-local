@@ -33,6 +33,7 @@ import urllib.request
 
 ROOT = r"D:\aiXdecision"
 LLAMA_BIN = os.path.join(ROOT, "tools", "llamacpp-cpu")
+LLAMA_BIN_CUDA = os.path.join(ROOT, "tools", "llamacpp-cuda124")
 MODEL = os.path.join(ROOT, "weights", "gguf", "aiXdecision-261115-Q4_K_M.gguf")
 PYTHON = os.path.join(ROOT, "venv", "Scripts", "python.exe")
 PYTHONW = os.path.join(ROOT, "venv", "Scripts", "pythonw.exe")
@@ -41,6 +42,21 @@ LOGDIR = os.path.join(ROOT, "logs")
 LLAMA_PORT = 8081
 DECISION_PORT = 8090
 CTX = 16384
+
+# How many layers to put on the GPU. The card has 3 GB and the quantized model is 2.55 GB, so the whole model
+# does not fit together with the context; the embedding stays in host memory and a part of the layers goes to
+# the card. The read-out is a single forward pass over the prompt, so the traffic between host and device is
+# paid once and not per generated token.
+GPU_LAYERS = 20
+
+# Measured on this machine (GTX 1060 3GB, sm_61, i5-9400F 6 cores):
+#   CPU build   prompt eval 130-175 tokens/s, median decision 2.17 s
+#   CUDA build  prompt eval  52- 56 tokens/s, median decision 2.95 s
+# The card is a net loss here: the Pascal kernels are not efficient for Q4_K_M, and the layers that stay on the
+# host mean the activations cross the bus at every layer boundary. Both builds give the same answers (accuracy
+# 100% and an ECE of 0.088 on both), so this is purely a speed question.
+# The CPU build is therefore the default. The CUDA build is opt-in.
+USE_GPU = os.environ.get("AIX_USE_GPU", "0").strip().lower() in ("1", "true", "yes", "on")
 
 CREATE_NO_WINDOW = 0x08000000
 DETACHED_PROCESS = 0x00000008
@@ -86,13 +102,17 @@ def spawn(command: list[str], log_name: str) -> int:
 
 
 def start_llama() -> int:
-    binary = os.path.join(LLAMA_BIN, "llama-server.exe")
+    # The CPU build is the default on this machine; the CUDA build is opt-in through AIX_USE_GPU=1.
+    use_cuda = USE_GPU and os.path.exists(os.path.join(LLAMA_BIN_CUDA, "llama-server.exe"))
+    binary_dir = LLAMA_BIN_CUDA if use_cuda else LLAMA_BIN
+    binary = os.path.join(binary_dir, "llama-server.exe")
     if not os.path.exists(binary):
         print(f"[ERROR] llama-server not found: {binary}")
         return 0
     if not os.path.exists(MODEL):
         print(f"[ERROR] model not found: {MODEL}")
         return 0
+    layers = GPU_LAYERS if use_cuda else 0
     command = [
         binary, "-m", MODEL,
         "--host", "127.0.0.1", "--port", str(LLAMA_PORT),
@@ -101,11 +121,12 @@ def start_llama() -> int:
         # The full-attention layers attend over the whole prompt while the linear-attention layers stay causal,
         # exactly as in training. Reading the prompt causally costs the model about 26 points.
         "--override-kv", "qwen35.attention.causal=bool:false",
-        "-ngl", "0",
+        "-ngl", str(layers),
         "--log-file", os.path.join(LOGDIR, "llama-server.log"),
     ]
     pid = spawn(command, "llama-server-console.log")
-    print(f"[1/2] llama-server started, pid {pid}")
+    mode = f"CUDA, {layers} layers on the GPU" if use_cuda else "CPU"
+    print(f"[1/2] llama-server started, pid {pid} ({mode})")
     return pid
 
 
