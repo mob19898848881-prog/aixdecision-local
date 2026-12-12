@@ -1,0 +1,34 @@
+{
+  "model_name": "aiXdecision-261115",
+  "format": "safetensors",
+  "files": {
+    "chat_template.jinja": {
+      "bytes": 7756,
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    },
+    "config.json": {
+      "bytes": 2871,
+      "sha256": "aae7aafff825f397d503b2226a6f1e4e69b5e023bf0c3560f2a8cdd3fce61515"
+    },
+    "generation_config.json": {
+      "bytes": 178,
+      "sha256": "fb58199b78abc0e3c284d170ecddf488501ca9fe91d9e435d6801f85b1a50ff0"
+    },
+    "model.safetensors": {
+      "bytes": 9078620536,
+      "sha256": "0cd47704dab4292ba3e6ec546a010ccab50a25c6fd462f6b944eec40384bc6a3"
+    },
+    "processor_config.json": {
+      "bytes": 1191,
+      "sha256": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1"
+    },
+    "tokenizer.json": {
+      "bytes": 12807982,
+      "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    },
+    "tokenizer_config.json": {
+      "bytes": 16710,
+      "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+    }
+  }
+}

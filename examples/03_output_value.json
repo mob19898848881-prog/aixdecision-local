@@ -1,0 +1,24 @@
+{
+  "model": "aiXdecision-261115",
+  "input": [{
+    "role": "user",
+    "content": [{
+      "type": "input_json",
+      "data": {
+        "goal": "Find the file and line number where this exception occurred.",
+        "tool_output": "Traceback: File service/db.py, line 42, in open_connection; TimeoutError: connection pool exhausted"
+      }
+    }]
+  }],
+  "questions": [{
+    "type": "score",
+    "name": "output_value",
+    "instructions": "How useful is the current tool output for answering the goal?",
+    "levels": [
+      {"label": "Unrelated to the question"},
+      {"label": "Same topic without helping answer"},
+      {"label": "Provides partial clues"},
+      {"label": "Directly provides the required facts"}
+    ]
+  }]
+}

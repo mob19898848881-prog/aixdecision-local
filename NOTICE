@@ -1,0 +1,25 @@
+aiXdecision-4B local decision base
+===================================
+
+This project deploys the aiXdecision-261115 model (https://huggingface.co/aiXcoder/aiXdecision-261115)
+as a local decision service on top of llama.cpp.
+
+Included code
+-------------
+aixdecision/decision.py, schema.py, model.py, server.py
+    From the upstream aiXdecision-4b plugin (https://github.com/aixcoder-plugin/aiXdecision-4b).
+    Apache-2.0. Copyright 2026 StartLux Labs. Modifications Copyright 2026 aiXcoder.
+    Reused unchanged except for one added backend branch in server.py.
+
+aixdecision/llamacpp_backend.py, verify_service.py, ab_verify.py, mock_llama_server.py,
+set_gguf_bool.py, start_service.bat, stop_service.bat, autostart.bat, convert_to_gguf.sh,
+tools/, README.md
+    Added by this project.
+
+The upstream model is not included. Download it separately; see README.md.
+llama.cpp is not included either; it is MIT licensed and fetched separately.
+
+Trademarks
+----------
+"aiXdecision" and the model weights are the property of their respective owners.
+This project is an independent local deployment of that model and is not endorsed by them.

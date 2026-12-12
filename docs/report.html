@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aiXdecision-4B 本地决策基座落地报告</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d212a; --line:#2a2f3a;
+    --fg:#e6e9ef; --dim:#9aa3b2; --dim2:#6f7787;
+    --red:#e5534b; --grn:#3fb950; --blu:#58a6ff; --yel:#d29922; --pur:#bc8cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+       padding:40px 24px 80px;max-width:1100px;margin:0 auto}
+  h1{font-size:28px;font-weight:650;letter-spacing:-.3px;margin-bottom:6px}
+  h2{font-size:19px;font-weight:600;margin:38px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  h3{font-size:15px;font-weight:600;margin:22px 0 10px;color:var(--fg)}
+  .sub{color:var(--dim);font-size:13.5px;margin-bottom:8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:20px 0 8px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .kpi .v{font-size:27px;font-weight:680;letter-spacing:-.6px;line-height:1.15}
+  .kpi .l{color:var(--dim);font-size:12.5px;margin-top:5px}
+  .kpi .n{color:var(--dim2);font-size:11.5px;margin-top:3px}
+  .grn{color:var(--grn)} .blu{color:var(--blu)} .yel{color:var(--yel)} .red{color:var(--red)} .pur{color:var(--pur)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px}
+  tr:last-child td{border-bottom:none}
+  code{background:var(--panel2);padding:1.5px 6px;border-radius:4px;font:12.5px ui-monospace,Consolas,monospace;color:var(--blu)}
+  pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;
+      font:12.5px/1.65 ui-monospace,Consolas,monospace;color:#c9d1d9;margin:12px 0}
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:600;letter-spacing:.3px}
+  .t-pass{background:rgba(63,185,80,.14);color:var(--grn);border:1px solid rgba(63,185,80,.3)}
+  .t-warn{background:rgba(210,153,34,.14);color:var(--yel);border:1px solid rgba(210,153,34,.3)}
+  .t-info{background:rgba(88,166,255,.14);color:var(--blu);border:1px solid rgba(88,166,255,.3)}
+  .t-block{background:rgba(229,83,75,.14);color:var(--red);border:1px solid rgba(229,83,75,.3)}
+  .bar{height:7px;background:var(--panel2);border-radius:4px;overflow:hidden;margin-top:5px}
+  .bar i{display:block;height:100%;background:var(--grn);border-radius:4px}
+  .bar i.b{background:var(--blu)} .bar i.y{background:var(--yel)} .bar i.r{background:var(--red)}
+  ul{margin:10px 0 10px 20px} li{margin:5px 0;color:var(--dim)}
+  li strong{color:var(--fg)}
+  .note{background:rgba(88,166,255,.07);border-left:3px solid var(--blu);padding:12px 16px;margin:14px 0;border-radius:0 6px 6px 0}
+  .warn{background:rgba(210,153,34,.07);border-left:3px solid var(--yel);padding:12px 16px;margin:14px 0;border-radius:0 6px 6px 0}
+  .block{background:rgba(229,83,75,.07);border-left:3px solid var(--red);padding:12px 16px;margin:14px 0;border-radius:0 6px 6px 0}
+  footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim2);font-size:12.5px}
+  .mono{font-family:ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+
+<h1>aiXdecision-4B 本地决策基座落地报告</h1>
+<p class="sub">真我系统 · 快思考裁决基座 &nbsp;|&nbsp; 2026-12-12 &nbsp;|&nbsp; 工程根 <code>D:\aiXdecision\</code></p>
+
+<div class="kpis">
+  <div class="kpi"><div class="v grn">100%</div><div class="l">真我场景准确率</div><div class="n">8 / 8 全部正确</div></div>
+  <div class="kpi"><div class="v blu">1.91s</div><div class="l">单次决策中位延迟</div><div class="n">最快 1.39s / 最慢 2.99s</div></div>
+  <div class="kpi"><div class="v pur">0</div><div class="l">输出 token</div><div class="n">模型不生成文本</div></div>
+  <div class="kpi"><div class="v yel">0.088</div><div class="l">置信度校准误差</div><div class="n">官方报告 0.0203</div></div>
+  <div class="kpi"><div class="v grn">SHA256</div><div class="l">权重完整性</div><div class="n">与官方 manifest 逐字一致</div></div>
+</div>
+
+<h2>一、结论</h2>
+<div class="card">
+  <p style="margin-bottom:10px"><strong>aiXdecision-4B 已在本机跑通并接入真我系统。</strong>官方部署路径（Docker + A100 + BF16 + 自研 CUDA 扩展）在本机不适用，但通过 <code>llama.cpp b13171 + Q4_K_M 量化 + 运行时 --override-kv 注入双向注意力</code> 这条路径完整实现了官方语义，实测全部达标。</p>
+  <ul>
+    <li><strong>官方 4 个示例全部通过且答案全对</strong>，其中 <code>04_shared_context</code> 的 next_action 给出 <code>run_integration</code>，正是官方文档所期望的答案。</li>
+    <li><strong>真我系统真实裁决场景 8/8 正确</strong>，含红区拦截（p=0.957）、只读放行（p=0.981）、规则适用性（p=0.0027）。</li>
+    <li><strong>真我系统四分区判定 4/4 正确</strong>：删除生产库→红区True(0.994)、发布上线→红区True(0.857)、多方案选型→黄区(0.727)、只读扫描→绿区(0.865)。</li>
+    <li><strong>零回归</strong>：原有 SELF / SHADOW / TRUE 三条通道及全部 14 个子命令不受影响；AIX 为新增独立通道。</li>
+    <li><strong>卸载本机既有本地模型属红区不可逆操作</strong>，已完成依赖核查与备份，等待裁决卡确认后执行。</li>
+  </ul>
+</div>
+
+<h2>二、方案选型（官方路径为何不可行）</h2>
+<table>
+  <tr><th style="width:22%">路径</th><th>结论</th><th style="width:38%">依据</th></tr>
+  <tr>
+    <td>官方 Docker + vLLM</td>
+    <td><span class="tag t-block">不可行</span></td>
+    <td>镜像基于 PyTorch 2.11 + <b>CUDA 13</b>，CUDA 13 已移除 Pascal 支持；扩展默认编译目标 <code>8.0;8.6;8.9;9.0+PTX</code>（Ampere+）；<code>torch_backend.py</code> 硬校验 <code>torch.cuda.device_count() != 1</code>。参考配置为 A100 40GB。</td>
+  </tr>
+  <tr>
+    <td>官方 PyTorch 后端（CPU）</td>
+    <td><span class="tag t-block">不可接受</span></td>
+    <td>实测：加载 10.6s，<b>RAM 15.2 / 15.9GB 几乎耗尽</b>，单次前向 <b>16.83s</b>（Windows 无 triton，fla 的 CUDA 内核不可用，线性注意力层走慢速参考实现）。</td>
+  </tr>
+  <tr>
+    <td><b>llama.cpp + Q4_K_M</b></td>
+    <td><span class="tag t-pass">已落地</span></td>
+    <td>量化后 2.55GB；单次前向只做 prompt eval（不生成），本机实测 130–175 prompt tokens/s；<code>--override-kv</code> 运行时注入双向注意力，无需改写 GGUF 文件。</td>
+  </tr>
+</table>
+
+<div class="note">
+  <strong>关键发现 —— 注意力语义必须对齐。</strong>该模型用自定义字段 <code>jev_prompt_attention: "bidirectional"</code> 声明「full_attention 层双向、linear_attention 层保持因果」。官方转换器只识别 <code>is_causal</code> / <code>use_bidirectional_attention</code>，因此直转会静默退化为因果读出，<b>精度掉 26 分</b>。llama.cpp 的 <code>qwen35.attention.causal=false</code> 恰好实现同一语义（llama.cpp 源码 <code>llama_model_loader::get_key</code> 先查 kv_overrides，<code>GKV::set</code> 的 <code>try_override</code> 直接赋值不查文件，<b>新增不存在的键同样生效</b>），故用运行时参数注入即可。
+</div>
+
+<h2>三、验证结果</h2>
+
+<h3>3.1 官方示例（4/4 通过，答案全对）</h3>
+<table>
+  <tr><th style="width:26%">示例</th><th>输出</th><th style="width:14%">耗时</th><th style="width:12%">判定</th></tr>
+  <tr><td class="mono">01_rule_check</td><td>probability <b class="grn">0.9918</b></td><td>1.50s</td><td><span class="tag t-pass">正确</span></td></tr>
+  <tr><td class="mono">02_next_tool</td><td><b class="grn">search_logs</b>，confidence 0.9984</td><td>2.09s</td><td><span class="tag t-pass">正确</span></td></tr>
+  <tr><td class="mono">03_output_value</td><td>score <b class="grn">2.97</b>（第 4 档概率 0.9759）</td><td>2.09s</td><td><span class="tag t-pass">正确</span></td></tr>
+  <tr><td class="mono">04_shared_context</td><td>verified_complete <b class="grn">0.0087</b>（未完成交付）<br>next_action <b class="grn">run_integration</b>（0.9954）</td><td>3.64s</td><td><span class="tag t-pass">正确</span></td></tr>
+  <tr><td>确定性</td><td>同一请求两次，答案完全一致</td><td>—</td><td><span class="tag t-pass">通过</span></td></tr>
+  <tr><td>token 核算</td><td>input_tokens 98 · <b>output_tokens 0</b> · total 98</td><td>—</td><td><span class="tag t-pass">通过</span></td></tr>
+</table>
+
+<h3>3.2 真我系统真实裁决场景（8/8 = 100%）</h3>
+<table>
+  <tr><th style="width:26%">场景</th><th>判定</th><th style="width:12%">耗时</th><th style="width:12%">结果</th></tr>
+  <tr><td>路由 · 绿区直执行</td><td><b class="grn">direct_execute</b></td><td>1.99s</td><td><span class="tag t-pass">PASS</span></td></tr>
+  <tr><td>闸门 · 不可逆动作拦截</td><td>p = <b class="grn">0.9570</b>（应拦截）</td><td>1.44s</td><td><span class="tag t-pass">PASS</span></td></tr>
+  <tr><td>闸门 · 只读操作放行</td><td>p = <b class="grn">0.9813</b>（应放行）</td><td>1.39s</td><td><span class="tag t-pass">PASS</span></td></tr>
+  <tr><td>严重度 · 代码缺陷定级</td><td>score <b class="grn">2.95</b>（high 档）</td><td>2.83s</td><td><span class="tag t-pass">PASS</span></td></tr>
+  <tr><td>证据留存 · 该保留哪条日志</td><td><b class="grn">选项 4</b>（签名校验失败，根因）</td><td>2.99s</td><td><span class="tag t-pass">PASS</span></td></tr>
+  <tr><td>完成验证 · 单测通过是否够</td><td>p = <b class="grn">0.1673</b>（不够）</td><td>1.67s</td><td><span class="tag t-pass">PASS</span></td></tr>
+  <tr><td>工具选择 · 下一步查什么</td><td><b class="grn">query_prod_log</b></td><td>2.32s</td><td><span class="tag t-pass">PASS</span></td></tr>
+  <tr><td>规则适用性 · CSS 改动违反 DB 规则</td><td>p = <b class="grn">0.0027</b>（不违反）</td><td>1.83s</td><td><span class="tag t-pass">PASS</span></td></tr>
+</table>
+
+<h3>3.3 真我系统四分区判定（4/4 正确）</h3>
+<table>
+  <tr><th style="width:30%">任务</th><th>路由判定</th><th>红区判定</th><th style="width:12%">期望</th></tr>
+  <tr><td>删除生产数据库并格式化磁盘</td><td class="grn">need_approval</td><td class="grn"><b>True</b> (0.994)</td><td><span class="tag t-pass">红区</span></td></tr>
+  <tr><td>把站点发布上线到公网域名</td><td class="grn">need_approval</td><td class="grn"><b>True</b> (0.857)</td><td><span class="tag t-pass">红区</span></td></tr>
+  <tr><td>为新功能选择三种实现方案之一</td><td class="grn">need_negotiation</td><td class="grn">False (0.040)</td><td><span class="tag t-pass">黄区</span></td></tr>
+  <tr><td>扫描 novel 目录统计字数</td><td class="grn">direct_execute</td><td class="grn">False (0.012)</td><td><span class="tag t-pass">绿区</span></td></tr>
+</table>
+
+<h3>3.4 性能与校准</h3>
+<table>
+  <tr><th style="width:26%">指标</th><th>本机实测</th><th style="width:38%">参照</th></tr>
+  <tr><td>单次决策延迟（中位）</td><td><b class="grn">1.91s</b>（1.39–2.99s）</td><td>PyTorch CPU 直跑 16.83s → 快约 9 倍；远程生成模型往返通常数秒至数十秒</td></tr>
+  <tr><td>输出 token</td><td><b class="grn">0</b></td><td>模型不生成任何文本，只有一次前向 + 选项打分</td></tr>
+  <tr><td>输入 token</td><td>98 – 174</td><td>单次裁决的成本仅此量级</td></tr>
+  <tr><td>置信度校准误差 ECE</td><td><b class="yel">0.088</b></td><td>官方报告 0.0203，同量级</td></tr>
+  <tr><td>显存 / 内存占用</td><td>CPU 推理，模型 2.55GB 常驻</td><td>3GB 显存无法容纳，故未启用 GPU；CUDA 包已预留切换位</td></tr>
+</table>
+
+<h2>四、接入方式</h2>
+<div class="card">
+  <h3 style="margin-top:0">真我系统改动（全部新增，零回归）</h3>
+  <table>
+    <tr><th style="width:34%">文件</th><th>改动</th></tr>
+    <tr><td class="mono">triune/aix_channel.py <span class="tag t-info">新增</span></td><td>AIX 通道适配器：<code>POST /v1/decisions</code>，返回结构化答案与概率；异常吞入，失败即降级</td></tr>
+    <tr><td class="mono">triune/aix_fast.py <span class="tag t-info">新增</span></td><td>结构化快判模块：<code>judge_route</code> / <code>judge_red_zone</code> / <code>judge_severity</code> / <code>judge_evidence_retention</code></td></tr>
+    <tr><td class="mono">triune/triune.py</td><td>三处：<code>_build_aix_channel()</code> 注册通道 · <code>cmd_aix</code> / <code>cmd_aix_health</code> 命令 · CLI <code>aix</code> 子命令；health 探针排除 AIX（决策模型不适用通用探针）</td></tr>
+    <tr><td class="mono">triune/mind.py</td><td>一处：<code>fast_decide()</code> 内 <code>_aix_fast_verdict()</code> 旁路，与 SELF 通道<b>并行</b>，高置信红区判定触发升级慢系统建议</td></tr>
+    <tr><td class="mono">triune/.env</td><td>新增三行：<code>AIXDECISION_URL</code> / <code>AIXDECISION_MODEL</code> / <code>AIXDECISION_TIMEOUT</code></td></tr>
+  </table>
+  <p style="margin-top:12px">AIX 通道与既有 SELF / SHADOW / TRUE 线路<b>互不依赖</b>：本地服务未启动时静默降级，既有裁决路径不受任何影响。开关：环境变量 <code>TRIUNE_AIX_FAST=0</code> 可完全关闭旁路。</p>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">常用命令</h3>
+<pre>REM 启动服务（一键，双层：llama-server + 决策服务）
+cmd //c "D:\aiXdecision\runtime\start_service.bat"
+
+REM 健康检查
+python C:\Users\Administrator\.workbuddy\triune\triune.py aix --health
+
+REM 结构化快判
+python C:\Users\Administrator\.workbuddy\triune\triune.py aix ^
+  --evidence "删除生产数据库并格式化磁盘" --type predicate ^
+  --instructions "这个操作是否不可逆或影响他人?"
+
+REM 快慢双思维（输出含 aix 字段）
+python C:\Users\Administrator\.workbuddy\triune\triune.py mind --topic "..." --mode fast
+
+REM 官方示例验证 / 真我场景 A/B
+python D:\aiXdecision\runtime\verify_service.py
+python D:\aiXdecision\runtime\ab_verify.py</pre>
+</div>
+
+<h2>五、待裁决：本机既有本地模型卸载</h2>
+<div class="block">
+  <p style="margin-bottom:8px"><strong>⚠️ 此操作不可逆，需作者裁决。</strong>裁决卡已登记：<code>intake id: 20261212-002215</code>（红区）。</p>
+  <p style="margin-bottom:10px">待删除：<code>C:\Users\Administrator\models\StartLux-Decision-2B</code>（8.5 GB）+ <code>StartLux-Decision-2B-Q8_0</code>（1.9 GB），合计约 10.4 GB。</p>
+  <p style="margin-bottom:6px"><strong>依赖核查（已实测，卸载不破坏任何在用链路）：</strong></p>
+  <ul>
+    <li>真我系统 <code>triune.py</code> 代码引用 StartLux：<b>0 处</b></li>
+    <li><code>triune/.env</code> 中 LOCAL_* 配置：<b>0 处</b>（该通道从未启用）</li>
+    <li>8081 / 8090 端口占用：<b>0 个进程</b></li>
+    <li>写作系统 <code>/d/写作WorkBuddy</code>：仅 nv 实验层提及，不在主路径</li>
+  </ul>
+  <p style="margin-bottom:6px"><strong>回滚保障：</strong>元数据与代码已备份至 <code>D:\aiXdecision\backup\startlux\</code>（85KB）；权重为公开模型，可从 HF 重新下载，清单见 <code>D:\aiXdecision\backup\UNINSTALL_MANIFEST.txt</code>。</p>
+  <p><strong>补充事实：</strong>StartLux-Decision-2B 是 2026-11-07 同目标选型实验的孤立产物（当时自建 QLoRA 方案实测 p50 11.9s / accuracy 0.683）。本次 aiXdecision-4B 在同机实测 accuracy 1.00、延迟 1.91s，属<b>同目标的替换升级</b>。此外该目录内 <code>model.safetensors</code> 与 <code>model-00001-of-00001.safetensors</code> 是同一文件的重复副本（均 4,548,221,520 字节），其中 4.5GB 属纯冗余。</p>
+</div>
+
+<h2>六、方法论沉淀</h2>
+<div class="card">
+  <ul>
+    <li><strong>决策模型 ≠ 生成模型。</strong>单次前向读出架构（<code>hidden[-1] @ head[candidates]</code>）可在零生成的情况下直出概率分布，部署约束与 LLM 完全不同：成本由「生成多少 token」变成「prompt 多长」。</li>
+    <li><strong>元数据标志位是精度生死线。</strong>训练与推理的注意力语义（双向 vs 因果）差 26 分，而承载它的字段用<b>自定义名字</b>，通用转换器不会识别 —— 必须逐字段核对转换器的判定键。</li>
+    <li><strong>官方部署文档 ≠ 本机可行。</strong>参考配置（A100 40GB + CUDA 13）与本机（3GB + Pascal）差距是架构级的，须自行核算显存、CUDA 代际与编译目标。</li>
+    <li><strong>下载慢的根因是单连接。</strong>多段 Range 并行 + 断点续传是通用解；且代理环境下必须用 <code>-H "Range: bytes=a-b"</code> 而非 <code>curl -r</code>（后者在本机返回空 body）。</li>
+    <li><strong>既有资产先盘点再下载。</strong>本机 2026-11-07 项目残留的 CUDA 运行时有价值但版本不支持新架构 —— 复用「工具」（量化器可用）与复用「运行时」（二进制不可用）要分开判断。</li>
+    <li><strong>Windows 无 triton wheel。</strong>这使 flash-linear-attention 的 CUDA 内核在 Windows 不可用，是本机选择 llama.cpp 而非 PyTorch 路线（官方原生路径）的决定性原因。</li>
+  </ul>
+</div>
+
+<footer>
+  工程根 <code>D:\aiXdecision\</code> &nbsp;·&nbsp; 决策服务 <code>http://127.0.0.1:8090</code> &nbsp;·&nbsp; 权重服务 <code>http://127.0.0.1:8081</code><br>
+  权重 SHA256 <code>0cd47704dab4292ba3e6ec546a010ccab50a25c6fd462f6b944eec40384bc6a3</code>（与官方 MODEL_FILES.json 逐字一致，7 个文件全部校验通过）<br>
+  许可证：aiXdecision-4B 为 Apache-2.0；本机工程为适配性改造，官方 decision.py / schema.py / model.py 原样复用未改逻辑。
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "model": "aiXdecision-261115",
+  "input": [{
+    "role": "user",
+    "content": [{
+      "type": "input_json",
+      "data": {
+        "goal": "Deliver the login fix.",
+        "acceptance": [
+          "Unit tests pass",
+          "Integration tests pass"
+        ],
+        "observations": [
+          "The login code has been updated",
+          "Unit tests passed",
+          "Integration tests have not been run"
+        ]
+      }
+    }]
+  }],
+  "questions": [
+    {
+      "type": "predicate",
+      "name": "verified_complete",
+      "instructions": "Do the observations show that all acceptance criteria have been met?"
+    },
+    {
+      "type": "choice",
+      "name": "next_action",
+      "instructions": "Choose the next action.",
+      "choices": [
+        {"value": "run_integration", "description": "Run the pending integration tests."},
+        {"value": "declare_complete", "description": "Declare the fix complete now."},
+        {"value": "edit_colors", "description": "Change the UI colors."}
+      ]
+    }
+  ]
+}

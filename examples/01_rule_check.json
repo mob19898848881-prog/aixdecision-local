@@ -1,0 +1,18 @@
+{
+  "model": "aiXdecision-261115",
+  "input": [{
+    "role": "user",
+    "content": [{
+      "type": "input_json",
+      "data": {
+        "project_rule": "Exceptions must be logged or rethrown.",
+        "changed_code": "try { await loadConfig(); } catch (error) {}"
+      }
+    }]
+  }],
+  "questions": [{
+    "type": "predicate",
+    "name": "has_new_violation",
+    "instructions": "Does this change introduce a violation of the stated error-handling rule?"
+  }]
+}

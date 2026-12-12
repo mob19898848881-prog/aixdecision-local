@@ -1,0 +1,23 @@
+{
+  "model": "aiXdecision-261115",
+  "input": [{
+    "role": "user",
+    "content": [{
+      "type": "input_json",
+      "data": {
+        "goal": "Locate the exact failure behind the HTTP 500 error.",
+        "known": "The request ID is known, and the service error logs have not been read yet."
+      }
+    }]
+  }],
+  "questions": [{
+    "type": "choice",
+    "name": "next_tool",
+    "instructions": "Choose the most appropriate tool for the next investigation step.",
+    "choices": [
+      {"value": "search_logs", "description": "Query service error logs by request ID."},
+      {"value": "edit_theme", "description": "Change the page theme colors."},
+      {"value": "publish_release", "description": "Publish a new release immediately."}
+    ]
+  }]
+}

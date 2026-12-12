@@ -1,0 +1,8 @@
+# Windows scripts need CRLF; the batch files here are run by cmd.exe.
+*.bat text eol=crlf
+*.sh  text eol=lf
+# Python sources are read by the interpreter, not by a shell.
+*.py  text eol=lf
+*.json text eol=lf
+*.md  text eol=lf
+*.html text eol=lf

@@ -1,0 +1,24 @@
+# 模型权重与二进制不在仓库内
+weights/
+*.gguf
+*.safetensors
+*.bin
+
+# llama.cpp 构建与源码
+tools/llamacpp-cpu/
+tools/llamacpp-cuda124/
+tools/llama.cpp-b13171/
+tools/probe/
+tools/gguf-py/
+tools/cuda-dll-backup/
+
+# Python 环境与 wheel 缓存
+venv/
+wheels/
+__pycache__/
+*.pyc
+
+# 日志与本地产物
+logs/
+publish/
+*.log
